@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h2>Finance Dashboard</h2>
+<button onclick="toggleDark()">🌙</button>
+    <select id="role" onchange="changeRole()">
+        <option value="viewer">Viewer</option>
+        <option value="admin">Admin</option>
+    </select>
+</header>
+
+<!-- Summary -->
+<div class="summary">
+    <div class="card">Balance: ₹<span id="balance">0</span></div>
+    <div class="card">Income: ₹<span id="income">0</span></div>
+    <div class="card">Expense: ₹<span id="expense">0</span></div>
+</div>
+
+<!-- Charts -->
+<div class="charts">
+    <div>
+        <h3>Spending by Category</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+
+    <div>
+        <h3>Income vs Expense</h3>
+        <canvas id="incomeExpenseChart"></canvas>
+    </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel">
+    <h3>Add Transaction</h3>
+    <input id="amount" placeholder="Amount">
+    <input id="category" placeholder="Category">
+    <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select>
+    <button onclick="addTransaction()">Add</button>
+</div>
+
+<!-- Search -->
+<input id="search" placeholder="Search..." oninput="render()">
+
+<!-- Transactions -->
+<h3>Transactions</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Type</th>
+        </tr>
+    </thead>
+    <tbody id="transactions"></tbody>
+</table>
+
+<!-- Insights -->
+<div class="insights">
+    <h3>Insights</h3>
+    <p id="topCategory"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
