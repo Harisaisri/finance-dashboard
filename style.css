@@ -31,16 +31,15 @@ header {
 canvas {
     max-width: 400px;
     margin: 20px auto;
-    display: block;
-}
-
-#adminPanel {
-    margin: 20px 0;
 }
 
 input, select, button {
     margin: 5px;
     padding: 5px;
+}
+
+button {
+    cursor: pointer;
 }
 
 table {
@@ -54,10 +53,37 @@ td, th {
     text-align: center;
 }
 
+tr:hover {
+    background: lightgray;
+    cursor: pointer;
+}
+
 .insights {
     margin-top: 20px;
     border: 1px solid #000;
     padding: 10px;
+}
+
+/* Dark Mode */
+.dark {
+    background: #121212;
+    color: white;
+}
+
+.dark .card,
+.dark table,
+.dark td,
+.dark th,
+.dark .insights {
+    border-color: white;
+}
+
+.dark input,
+.dark select,
+.dark button {
+    background: #333;
+    color: white;
+    border: 1px solid white;
 }
 
 /* Responsive */
@@ -69,26 +95,4 @@ td, th {
     .charts {
         flex-direction: column;
     }
-}
-.dark {
-    background-color: #121212;
-    color: white;
-}
-
-.dark .card {
-    border: 1px solid white;
-}
-
-.dark table, .dark th, .dark td {
-    border-color: white;
-}
-
-.dark input, .dark select, .dark button {
-    background: #333;
-    color: white;
-    border: 1px solid white;
-}
-
-.dark .insights {
-    border-color: white;
 }

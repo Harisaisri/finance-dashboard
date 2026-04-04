@@ -4,20 +4,26 @@ let transactions = JSON.parse(localStorage.getItem("data")) || [
 ];
 
 let role = "viewer";
-
 let categoryChart;
 let incomeExpenseChart;
 
+/* STORAGE */
 function save() {
     localStorage.setItem("data", JSON.stringify(transactions));
 }
 
+/* ROLE */
 function changeRole() {
     role = document.getElementById("role").value;
+
     document.getElementById("adminPanel").style.display =
+        role === "admin" ? "block" : "none";
+
+    document.getElementById("actionContainer").style.display =
         role === "admin" ? "block" : "none";
 }
 
+/* ADD */
 function addTransaction() {
     if (role !== "admin") return;
 
@@ -25,14 +31,11 @@ function addTransaction() {
     let cat = document.getElementById("category").value;
     let type = document.getElementById("type").value;
 
-    if (!amt || !cat) {
-        alert("Please fill all fields");
-        return;
-    }
+    if (!amt || !cat) return alert("Fill all fields");
 
     transactions.push({
         date: new Date().toISOString().split("T")[0],
-        amount: Number(amt) || 0,   
+        amount: Number(amt) || 0,
         category: cat,
         type: type
     });
@@ -41,33 +44,77 @@ function addTransaction() {
     render();
 }
 
+/* DELETE */
+function deleteTransaction(index) {
+    if (!confirm("Delete this transaction?")) return;
+    transactions.splice(index, 1);
+    save();
+    render();
+}
+
+/* EDIT */
+function editTransaction(index) {
+    let t = transactions[index];
+
+    let amt = prompt("Amount:", t.amount);
+    let cat = prompt("Category:", t.category);
+    let type = prompt("Type (income/expense):", t.type);
+
+    if (!amt || !cat || !type) return;
+
+    transactions[index] = {
+        ...t,
+        amount: Number(amt) || 0,
+        category: cat,
+        type: type.toLowerCase()
+    };
+
+    save();
+    render();
+}
+
+/* ACTION HANDLER */
+function handleAction(index) {
+    if (role !== "admin") {
+        alert("Only admin can perform actions");
+        return;
+    }
+
+    let action = document.getElementById("actionSelect").value;
+
+    if (!action) {
+        alert("Select an action first");
+        return;
+    }
+
+    if (action === "delete") deleteTransaction(index);
+    if (action === "edit") editTransaction(index);
+}
+
+/* RENDER */
 function render() {
     let search = document.getElementById("search").value.toLowerCase();
 
-    let filtered = transactions.filter(t =>
-        t.category.toLowerCase().includes(search)
-    );
+    let filtered = transactions
+        .map((t, index) => ({ ...t, index }))
+        .filter(t => t.category.toLowerCase().includes(search));
 
     let tbody = document.getElementById("transactions");
     tbody.innerHTML = "";
 
-    let income = 0;
-    let expense = 0;
+    let income = 0, expense = 0;
 
     filtered.forEach(t => {
-       let row = `<tr>
-    <td>${t.date}</td>
-    <td>${t.amount}</td>
-    <td>${t.category}</td>
-    <td>${t.type}</td>
-</tr>`;
-        tbody.innerHTML += row;
+        tbody.innerHTML += `
+        <tr onclick="handleAction(${t.index})">
+            <td>${t.date}</td>
+            <td>${t.amount}</td>
+            <td>${t.category}</td>
+            <td>${t.type}</td>
+        </tr>`;
 
-        if (t.type === "income") {
-            income += Number(t.amount) || 0;   
-        } else {
-            expense += Number(t.amount) || 0;  
-        }
+        if (t.type === "income") income += t.amount;
+        else expense += t.amount;
     });
 
     document.getElementById("income").innerText = income;
@@ -78,110 +125,84 @@ function render() {
     showInsights(filtered);
 }
 
+/* CHART */
 function renderChart(data) {
-
     let categoryMap = {};
-    let income = 0;
-    let expense = 0;
+    let income = 0, expense = 0;
 
     data.forEach(t => {
-        let amt = Number(t.amount) || 0;  
-
         if (t.type === "expense") {
-            categoryMap[t.category] = (categoryMap[t.category] || 0) + amt;
-            expense += amt;
+            categoryMap[t.category] = (categoryMap[t.category] || 0) + t.amount;
+            expense += t.amount;
         } else {
-            income += amt;
+            income += t.amount;
         }
     });
 
-    // Destroy old charts
     if (categoryChart) categoryChart.destroy();
     if (incomeExpenseChart) incomeExpenseChart.destroy();
 
-    // FIX: Handle empty data
-    let categoryLabels = Object.keys(categoryMap);
-    let categoryValues = Object.values(categoryMap);
+    let labels = Object.keys(categoryMap);
+    let values = Object.values(categoryMap);
 
-    if (categoryLabels.length === 0) {
-        categoryLabels = ["No Data"];
-        categoryValues = [1];
+    if (labels.length === 0) {
+        labels = ["No Data"];
+        values = [1];
     }
 
-    // PIE CHART
     categoryChart = new Chart(document.getElementById("categoryChart"), {
         type: "pie",
         data: {
-            labels: categoryLabels,
+            labels: labels,
             datasets: [{
-                data: categoryValues,
-                backgroundColor: ["red", "blue", "green", "orange", "purple"]
+                label: "Spending",
+                data: values,
+                backgroundColor: ["red","blue","green","orange","purple"]
             }]
         }
     });
 
-    
     incomeExpenseChart = new Chart(document.getElementById("incomeExpenseChart"), {
-    type: "bar",
-    data: {
-        labels: ["Income", "Expense"],
-        datasets: [{
-            label: "Income",   
-            data: [
-                Number(income) || 0,
-                Number(expense) || 0
-            ],
-            backgroundColor: ["green", "red"]
-        }]
-    },
-    options: {
-        plugins: {
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        return context.dataset.label + ": ₹" + context.raw;
-                    }
-                }
-            }
-        },
-        scales: {
-            y: {
-                beginAtZero: true   // better display
-            }
+        type: "bar",
+        data: {
+            labels: ["Income", "Expense"],
+            datasets: [{
+                label: "Income",
+                data: [income || 0, expense || 0],
+                backgroundColor: ["green","red"]
+            }]
         }
-    }
-});
+    });
 }
 
+/* INSIGHTS */
 function showInsights(data) {
     let map = {};
-
     data.forEach(t => {
-        let amt = Number(t.amount) || 0;
-
         if (t.type === "expense") {
-            map[t.category] = (map[t.category] || 0) + amt;
+            map[t.category] = (map[t.category] || 0) + t.amount;
         }
     });
 
     let maxCat = "";
     let maxVal = 0;
 
-    for (let cat in map) {
-        if (map[cat] > maxVal) {
-            maxVal = map[cat];
-            maxCat = cat;
+    for (let c in map) {
+        if (map[c] > maxVal) {
+            maxVal = map[c];
+            maxCat = c;
         }
     }
 
     document.getElementById("topCategory").innerText =
         maxCat ? "Highest spending: " + maxCat : "No data";
 }
+
+/* DARK MODE */
 function toggleDark() {
     document.body.classList.toggle("dark");
-
-    let mode = document.body.classList.contains("dark") ? "dark" : "light";
-    localStorage.setItem("mode", mode);
+    localStorage.setItem("mode",
+        document.body.classList.contains("dark") ? "dark" : "light");
 }
 
 function loadMode() {
@@ -190,9 +211,7 @@ function loadMode() {
     }
 }
 
-loadMode();
-
-
-// INIT
+/* INIT */
 changeRole();
+loadMode();
 render();

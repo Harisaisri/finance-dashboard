@@ -9,11 +9,15 @@
 
 <header>
     <h2>Finance Dashboard</h2>
-<button onclick="toggleDark()">🌙</button>
-    <select id="role" onchange="changeRole()">
-        <option value="viewer">Viewer</option>
-        <option value="admin">Admin</option>
-    </select>
+
+    <div>
+        <select id="role" onchange="changeRole()">
+            <option value="viewer">Viewer</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button onclick="toggleDark()">🌙</button>
+    </div>
 </header>
 
 <!-- Summary -->
@@ -46,6 +50,15 @@
         <option value="expense">Expense</option>
     </select>
     <button onclick="addTransaction()">Add</button>
+</div>
+
+<!-- Action Dropdown (Admin only) -->
+<div id="actionContainer">
+    <select id="actionSelect">
+        <option value="">Select Action</option>
+        <option value="edit">Edit</option>
+        <option value="delete">Delete</option>
+    </select>
 </div>
 
 <!-- Search -->

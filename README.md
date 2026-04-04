@@ -3,9 +3,9 @@
 ## 📌 Overview
 
 This project is a simple and interactive **Finance Dashboard UI** built using HTML, CSS, and JavaScript.
-It helps users track their financial activity, view transactions, and understand spending patterns through visual charts.
+It allows users to track financial activity, visualize spending patterns, and manage transactions with role-based access.
 
-The project focuses on **clean UI design, data visualization, and state management**, along with a better user experience using dark mode.
+The project focuses on **clean UI design, frontend logic, and user experience**.
 
 ---
 
@@ -18,7 +18,7 @@ The project focuses on **clean UI design, data visualization, and state manageme
   * Total Balance
   * Total Income
   * Total Expenses
-* Visualizations:
+* Charts:
 
   * 🥧 Pie Chart → Spending by category
   * 📊 Bar Chart → Income vs Expense
@@ -27,7 +27,7 @@ The project focuses on **clean UI design, data visualization, and state manageme
 
 ### 📄 Transactions Section
 
-* Shows transaction details:
+* Displays:
 
   * Date
   * Amount
@@ -37,6 +37,18 @@ The project focuses on **clean UI design, data visualization, and state manageme
 * Features:
 
   * 🔍 Search/filter transactions
+  * Row-based interaction
+
+---
+
+### ⚙️ Action-Based Edit/Delete (Admin Only)
+
+* Select action:
+
+  * Edit ✏️
+  * Delete 🗑️
+* Click a row to perform the action
+* Cleaner UI (no buttons in table)
 
 ---
 
@@ -45,39 +57,41 @@ The project focuses on **clean UI design, data visualization, and state manageme
 * **Viewer**
 
   * Can only view data
+  * Cannot edit/delete
+  * Action dropdown hidden
 
 * **Admin**
 
-  * Can add new transactions
-
-* Role switching using dropdown (simulated RBAC)
-
----
-
-### 📈 Insights
-
-* Displays:
-
-  * Highest spending category
+  * Can add transactions
+  * Can edit/delete transactions
+  * Full access to features
 
 ---
 
 ### 🌙 Dark Mode
 
-* Toggle between light and dark theme
-* Improves user experience
-* Theme preference saved using localStorage
+* Toggle between light and dark themes
+* User preference saved using localStorage
+
+---
+
+### 📈 Insights
+
+* Shows:
+
+  * Highest spending category
 
 ---
 
 ### 💾 State Management
 
-* Transactions stored in:
+* Data stored using:
 
   * JavaScript arrays
-  * Browser localStorage (data persistence)
-* Also stores:
+  * Browser localStorage
+* Stores:
 
+  * Transactions
   * Dark mode preference
 
 ---
@@ -87,13 +101,13 @@ The project focuses on **clean UI design, data visualization, and state manageme
 * HTML
 * CSS
 * JavaScript (Vanilla JS)
-* Chart.js (for charts)
+* Chart.js
 
 ---
 
 ## 📂 Project Structure
 
-```id="2l4qca"
+```id="g4p8zq"
 finance-dashboard/
 │── index.html
 │── style.css
@@ -105,9 +119,9 @@ finance-dashboard/
 
 ## ⚙️ Setup Instructions
 
-1. Download or clone the repository
+1. Clone or download the repository
 2. Open the project folder
-3. Open `index.html` in your browser
+3. Open `index.html` in browser
 
 OR
 
@@ -117,43 +131,40 @@ Use Live Server in VS Code
 
 ## 💡 Approach
 
-* Designed a **simple and intuitive UI**
-* Used **vanilla JavaScript** for easy understanding
+* Designed a **simple and clean UI**
+* Used **vanilla JavaScript** for simplicity
 * Implemented:
 
-  * Dynamic UI rendering
-  * Chart visualization using Chart.js
+  * Dynamic rendering
+  * Chart visualization
   * Role-based UI behavior
-  * Dark mode toggle
-* Managed state using:
-
-  * Arrays
-  * localStorage
+  * Action-based editing system
+* Managed state using localStorage
 
 ---
 
 ## 📱 Responsiveness
 
-* Works across different screen sizes
-* Uses CSS media queries for layout adjustments
+* Works on different screen sizes
+* Uses basic CSS media queries
 
 ---
 
 ## ⚠️ Assumptions
 
-* No backend is used (frontend only)
+* No backend is used
 * Role-based access is simulated
-* Data is stored locally in the browser
+* Data persists only in browser
 
 ---
 
 ## ✨ Possible Improvements
 
-* Add edit/delete transactions
-* Add monthly trend (line chart)
-* Add sorting options
+* Replace prompt with modal form
+* Add delete confirmation UI
+* Add monthly trend chart
+* Add animations
 * Connect to backend API
-* Improve chart styling
 
 ---
 
@@ -163,12 +174,12 @@ This project demonstrates:
 
 * Frontend UI development
 * Data visualization using charts
-* State management
-* Responsive design
-* User experience improvements (dark mode)
+* CRUD operations
+* Role-based access control
+* User experience enhancements (dark mode)
 
 ---
 
 ## 👨‍💻 Author
 
-HARI SAI SRI NIMMALA
+Hari Sai Sri Nimmala
